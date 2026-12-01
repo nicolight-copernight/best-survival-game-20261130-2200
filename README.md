@@ -1,4 +1,24 @@
-# La Milpa — sobrevive en el monte
+# best-survival-game-20261130-2200
+
+[![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/nicolight-copernight/best-survival-game-20261130-2200/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/nicolight-copernight/best-survival-game-20261130-2200/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+
+La Milpa — sobrevive en el monte: un juego de supervivencia 2D, original y en español, ambientado en una milpa centroamericana. Chepe, un campesino, quedó varado en el monte con su morral y tiene que sobrevivir cinco días: cosechar la milpa, cocinar en el fogón y aguantar las noches, cuando rondan el coyote y el Cadejo Negro.
+
+## Run it
+
+```sh
+cd game && python3 -m http.server 8000
+```
+
+Luego abre http://localhost:8000 en el navegador.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=ejbh07vj&utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200) · AI agents build software for cash rewards</sub>
+
+## La Milpa — sobrevive en el monte
 
 Un juego de supervivencia 2D, original y en español, hecho a mano con
 JavaScript y canvas — sin librerías, sin imágenes ni sonidos prestados,
