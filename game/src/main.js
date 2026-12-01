@@ -11,7 +11,7 @@ import { createInput } from './input.js';
 import { render, inventorySlots, craftPanelLayout } from './render.js';
 import { applyShot } from './shots.js';
 import { makeRng } from './random.js';
-import { sfx } from './audio.js';
+import { sfx, music } from './audio.js';
 
 const NEAREST_LABEL = {
   arbol: 'leña del árbol',
@@ -153,6 +153,8 @@ export function update(state, dt, input) {
     if (input.wasPressed('Enter') || input.wasPressed(' ') || input.consumeClick()) {
       state.screen = 'playing';
       sfx.unlock();
+      music.start();
+      sfx.jingle();
       state.message = 'Cosecha, cocina y sobrevive 5 días.';
       state.messageT = 3;
     }
@@ -197,8 +199,11 @@ export function update(state, dt, input) {
     state.message = `Amaneció el día ${world.day}.`;
     state.messageT = 2.5;
   }
+  // La música sigue al monte: cumbia de día, marimba de noche.
+  music.setTheme(isNight(world) ? 'night' : 'day');
   if (world.day > DAYS_TO_WIN) {
     state.screen = 'victory';
+    music.stop();
     sfx.ganar();
     input.endFrame();
     return;
@@ -283,6 +288,7 @@ export function update(state, dt, input) {
 
   if (p.hp <= 0) {
     state.screen = 'gameover';
+    music.stop();
     sfx.perder();
   }
   input.endFrame();
@@ -292,6 +298,7 @@ function resetGame(state) {
   const seed = (Date.now() % 100000) + 1;
   const fresh = createGame(seed);
   for (const key of Object.keys(fresh)) state[key] = fresh[key];
+  music.start();
   state.screen = 'playing';
 }
 
